@@ -24,6 +24,11 @@ Rails.application.routes.draw do
 
   mount Spotlight::Engine, at: '/' # as opposed to `at: 'spotlight'` which was generated
   mount Blacklight::Engine => '/'
+
+  # Add items from the Digital Collections Portal (see DcpHarvester)
+  resources :exhibits, only: [] do
+    resources :dcp_harvesters, only: :create
+  end
   # root to: "catalog#index" # replaced by spotlight root path
   concern :searchable, Blacklight::Routes::Searchable.new
 

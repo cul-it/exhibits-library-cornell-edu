@@ -38,6 +38,21 @@ class CatalogController < ApplicationController
     config.index.title_field = 'full_title_tesim'
     config.index.thumbnail_component = ThumbnailComponent
 
+    # Fields for items added from the Digital Collections portal (see DcpHarvester#solr_document).
+    # Prototype: these may be renamed, replaced or removed by the ongoing work to standardize
+    # metadata fields across exhibits (LP-1897). Fields with no value are not displayed, so
+    # they only show for DCP items.
+    config.add_index_field 'dcp_creator_tesim', label: 'Creator'
+    config.add_index_field 'dcp_date_ssim', label: 'Date'
+    config.add_show_field 'dcp_collection_ssim', label: 'Collection', link_to_facet: true
+    config.add_show_field 'dcp_work_type_ssim', label: 'Work type', link_to_facet: true
+    config.add_show_field 'dcp_identifier_tesim', label: 'Identifier'
+    config.add_show_field 'dcp_url_ssi', label: 'Digital Collections', helper_method: :link_to_dcp
+
+    # Facets for DCP items (prototype, see LP-1897 note above)
+    config.add_facet_field 'dcp_collection_ssim', label: 'Collection', limit: true
+    config.add_facet_field 'dcp_work_type_ssim', label: 'Work type', limit: true
+
     config.add_search_field 'all_fields', label: "All Fields"
 
     config.add_sort_field 'relevance', sort: 'score desc, id asc', label: "relevance"

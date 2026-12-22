@@ -1,0 +1,26 @@
+<%# Latest indexing result for each DCP item in the exhibit's list (see DcpHarvester#item_statuses) %>
+<% statuses = harvester.item_statuses %>
+<details class="mb-4">
+  <summary><%= t('.summary', count: statuses.size, skipped: statuses.count { it[:state] == :skipped }) %></summary>
+  <table class="table table-sm mt-2">
+    <thead>
+      <tr>
+        <th scope="col"><%= t('.item') %></th>
+        <th scope="col"><%= t('.status') %></th>
+        <th scope="col"><%= t('.checked') %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% statuses.each do |status| %>
+        <tr class="<%= 'table-danger' if status[:state] == :skipped %>">
+          <td><%= status[:id] %></td>
+          <td>
+            <%= t(".states.#{status[:state]}") %>
+            <% if status[:message] %>: <%= status[:message] %><% end %>
+          </td>
+          <td><%= l(status[:timestamp], format: :short) if status[:timestamp] %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</details>

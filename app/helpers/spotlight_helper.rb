@@ -22,6 +22,15 @@ module SpotlightHelper
     sanitize(safe_html)
   end
 
+  # Renders the DCP item page URL (dcp_url_ssi) of an item added from DCP as a link.
+  # Prototype field, see the LP-1897 note in CatalogController.
+  def link_to_dcp(options = {})
+    url = Array(options[:value]).first
+    return if url.blank?
+
+    link_to t('dcp_harvester.view_in_dcp'), url
+  end
+
   # Overrides osd_container_class of "col-md-6" from blacklight-gallery
   def osd_container_class
     ''

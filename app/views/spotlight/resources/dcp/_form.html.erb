@@ -1,0 +1,19 @@
+<%# On a failed save, @resource is the exhibit's harvester with its errors; otherwise load it %>
+<% harvester = @resource.is_a?(DcpHarvester) ? @resource : DcpHarvester.instance(current_exhibit) %>
+
+<% portal = DcpFeed.base_url ? link_to(t('.portal_name'), DcpFeed.base_url) : t('.portal_name') %>
+<div class="instructions mb-4"><%= t('.instructions_html', portal:) %></div>
+
+<%= render 'spotlight/resources/dcp/status', harvester: harvester if harvester.persisted? %>
+
+<%= bootstrap_form_for(harvester, as: :resource, method: :post,
+                       url: main_app.exhibit_dcp_harvesters_path(current_exhibit),
+                       layout: :horizontal, label_col: 'col-md-2', control_col: 'col-sm-6 col-md-6') do |f| %>
+  <%= f.text_area :dcp_ids, rows: 10, label: t('.ids_label'), help: t('.ids_help') %>
+  <div class="form-actions">
+    <div class="primary-actions">
+      <%= cancel_link harvester, :back, class: 'btn btn-link', role: 'button' %>
+      <%= f.submit t('.save'), class: 'btn btn-primary' %>
+    </div>
+  </div>
+<% end if can? :manage, harvester %>

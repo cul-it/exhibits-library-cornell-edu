@@ -49,6 +49,17 @@ describe SpotlightHelper do
     end
   end
 
+  describe '#link_to_dcp' do
+    it 'links to the item in the Digital Collections portal' do
+      result = helper.link_to_dcp(value: ['https://digital.library.cornell.edu/catalog/ss:20107986'])
+      expect(result).to eq('<a href="https://digital.library.cornell.edu/catalog/ss:20107986">View in Digital Collections</a>')
+    end
+
+    it 'renders nothing without a URL' do
+      expect(helper.link_to_dcp({})).to be_nil
+    end
+  end
+
   describe '#initial_page' do
     let(:solr_doc) do
       SolrDocument.new(

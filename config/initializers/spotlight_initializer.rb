@@ -14,7 +14,8 @@
 Spotlight::Engine.config.resource_partials = [
   # 'spotlight/resources/external_resources_form',
   'spotlight/resources/upload/form',
-  'spotlight/resources/csv_upload/form'
+  'spotlight/resources/csv_upload/form',
+  'spotlight/resources/dcp/form'
   # 'spotlight/resources/json_upload/form'
   # 'spotlight/resources/iiif/form'
 ]
@@ -114,6 +115,17 @@ Rails.application.config.to_prepare do
   Spotlight::Engine.config.ga_page_analytics_options = Spotlight::Engine.config.ga_analytics_options.merge(limit: 5)
   Spotlight::Engine.config.ga_search_analytics_options = Spotlight::Engine.config.ga_analytics_options.merge(limit: 11)
   Spotlight::Engine.config.ga_debug_mode = false
+end
+
+# Record indexing errors for a DCP item on that item's status (see DcpHarvester#record_index_status).
+# The reindex job still logs the error as usual.
+Rails.application.config.to_prepare do
+  Spotlight::Etl::Context.error_reporter = lambda do |pipeline, exception, _data|
+    next unless pipeline.context.resource.is_a?(DcpHarvester) && pipeline.source.is_a?(Hash)
+
+    pipeline.context.resource.record_index_status(pipeline.source['id'], ok: false,
+                                                  message: "indexing error: #{exception.message}".truncate(500))
+  end
 end
 
 # Hide from indexing job list in exhibit dashboard

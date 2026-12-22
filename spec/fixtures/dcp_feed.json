@@ -1,0 +1,57 @@
+{
+  "response": {
+    "docs": [
+      {
+        "id": "ss:20107986",
+        "title": "Porpita porpita",
+        "creator": "Smith, Claire",
+        "collection": "Cornell Collection of Blaschka Invertebrate Models",
+        "collection_nickname": "blaschka",
+        "file_extensions": ["jpg"],
+        "work_type": [],
+        "identifier": "9898441_217_Porpita_01_Smith",
+        "earliest_date": null,
+        "latest_date": null,
+        "dcp_url": "https://digital.library.cornell.edu/catalog/ss:20107986",
+        "thumbnail_url": "https://stewardship.jstor.org/ipms/g/1/cornell-2026a/p1/dv-cCYyQnCJ9YKGZQyg2xg/8X39MBKeiXjITYAUXrcIQ5Ut434QJOcDK4G1OPrk0RT1NdXv_mrgiLaXROysnjv0BbOi6oDaFIlyqsCXFey91b_ofgFanZI-2uwMkgLvciJcJ7GWynw-rMW8/full/!400,400/0/default.jpg",
+        "iiif_info_urls": [
+          "https://stewardship.jstor.org/ipms/g/1/cornell-2026a/p1/dv-cCYyQnCJ9YKGZQyg2xg/8X39MBKeiXjITYAUXrcIQ5Ut434QJOcDK4G1OPrk0RT1NdXv_mrgiLaXROysnjv0BbOi6oDaFIlyqsCXFey91b_ofgFanZI-2uwMkgLvciJcJ7GWynw-rMW8/info.json",
+          "https://stewardship.jstor.org/ipms/g/1/cornell-2026a/p1/Oqyr9zv3gyNQmSa0ITa2Iw/SgjGz61mD1Z2O1aciXyg511IDWpL8Z2Cv2YFL-x4nUQ719GC_47pRmLaIS0lrtxPyhZOaGs_Wnzzf0tBE0H41SX5w5E582PCD2VoqNjoLctKibeajoTtWyw4/info.json"
+        ]
+      },
+      {
+        "id": "ss:9235462",
+        "title": "Recording of Llijllata awachipusqayki",
+        "creator": null,
+        "collection": "Billie Jean Isbell Andean Collection",
+        "collection_nickname": "isbell",
+        "file_extensions": ["mp3"],
+        "work_type": [],
+        "identifier": "ISB_1427",
+        "earliest_date": 1992,
+        "latest_date": 1992,
+        "dcp_url": "https://digital.library.cornell.edu/catalog/ss:9235462",
+        "thumbnail_url": null,
+        "iiif_info_urls": []
+      },
+      {
+        "id": "ss:20632518",
+        "title": "Rubin Saltzman to Menke Katz about Poem Publication, April 1946 (correspondence)",
+        "creator": "Zaltsman, R. (Reʾuven) (Rubin Saltzman, Reuben Zaltzman)",
+        "collection": "International Workers' Order (IWO) and Jewish People's Fraternal Order (JPFO)",
+        "collection_nickname": "iwo",
+        "file_extensions": ["pdf"],
+        "work_type": ["correspondence", "historical figures"],
+        "identifier": "5276b29f11_50",
+        "earliest_date": 1946,
+        "latest_date": 1946,
+        "dcp_url": "https://digital.library.cornell.edu/catalog/ss:20632518",
+        "thumbnail_url": "https://stewardship.jstor.org/ipms/g/1/cornell-2026a/p1/IP4k2C-mxi4XvMl_jzDNGw/uJ5-ksvPMoXDteQ0V3JSDOgHrb_VDTm5FozwOW1-fu_DWS_0owyAJn5CBdvervXz8ooQ1fXGo_kGtnsqGEOLbF9sJaB7Pk4_D2PMUIIp4vxhVXOlEg8W4A3WdBxDnQfuDtXnL1KN8g/full/!400,400/0/default.jpg",
+        "iiif_info_urls": [
+          "https://stewardship.jstor.org/ipms/g/1/cornell-2026a/p1/IP4k2C-mxi4XvMl_jzDNGw/uJ5-ksvPMoXDteQ0V3JSDOgHrb_VDTm5FozwOW1-fu_DWS_0owyAJn5CBdvervXz8ooQ1fXGo_kGtnsqGEOLbF9sJaB7Pk4_D2PMUIIp4vxhVXOlEg8W4A3WdBxDnQfuDtXnL1KN8g/info.json"
+        ]
+      }
+    ],
+    "pages": { "total_count": 3, "current_page": 1, "total_pages": 1 }
+  }
+}
