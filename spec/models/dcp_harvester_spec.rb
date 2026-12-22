@@ -74,6 +74,27 @@ describe DcpHarvester do
       expect(resource).not_to be_valid
       expect(resource.errors[:dcp_ids]).to be_present
     end
+
+    it "allows up to #{described_class::MAX_ITEMS} distinct DCP ids" do
+      resource.dcp_ids = (1..described_class::MAX_ITEMS).map { |n| "ss:#{n}" }.join("\n") + "\nss:1"
+      expect(resource).to be_valid
+    end
+
+    it 'refuses a longer list, saying how long it is' do
+      resource.dcp_ids = (1..(described_class::MAX_ITEMS + 1)).map { |n| "ss:#{n}" }.join("\n")
+      expect(resource).not_to be_valid
+      expect(resource.errors[:dcp_ids]).to include('can list at most 1,000 DCP items (this list has 1,001)')
+    end
+  end
+
+  describe 'DcpFeed batching' do
+    it 'asks DCP for at most 100 ids a request' do
+      stub_request(:get, 'https://dcp.example.org/catalog.exhibits').with(query: hash_including({}))
+                                                                      .to_return(body: { response: { docs: [] } }.to_json)
+      DcpFeed.new.documents((1..250).map { |n| "ss:#{n}" })
+
+      assert_requested(:get, 'https://dcp.example.org/catalog.exhibits', query: hash_including({}), times: 3)
+    end
   end
 
   describe '#dcp_documents' do

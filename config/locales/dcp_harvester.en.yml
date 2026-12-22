@@ -9,7 +9,7 @@ en:
           portal_name: Cornell University Library Digital Collections portal
           instructions_html: Add items from the %{portal}. Only images that DCP makes available and that can be shown in the image viewer are added; images stay on their original servers.
           ids_label: DCP items
-          ids_help: This exhibit's DCP items, one per line, as DCP item ids (like ss:20107986) or item page URLs. Add lines to add items. Removing a line stops updating that item, but does not yet remove it from the exhibit.
+          ids_help: This exhibit's DCP items, one per line, as DCP item ids (like ss:20107986) or item page URLs. Add lines to add items. Removing a line stops updating that item, but does not yet remove it from the exhibit. Up to %{max} items.
           save: Save items
         status:
           summary:

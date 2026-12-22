@@ -9,7 +9,7 @@
 <%= bootstrap_form_for(harvester, as: :resource, method: :post,
                        url: main_app.exhibit_dcp_harvesters_path(current_exhibit),
                        layout: :horizontal, label_col: 'col-md-2', control_col: 'col-sm-6 col-md-6') do |f| %>
-  <%= f.text_area :dcp_ids, rows: 10, label: t('.ids_label'), help: t('.ids_help') %>
+  <%= f.text_area :dcp_ids, rows: 10, label: t('.ids_label'), help: t('.ids_help', max: DcpHarvester::MAX_ITEMS.to_fs(:delimited)) %>
   <div class="form-actions">
     <div class="primary-actions">
       <%= cancel_link harvester, :back, class: 'btn btn-link', role: 'button' %>

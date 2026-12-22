@@ -23,11 +23,17 @@ class DcpHarvester < Spotlight::Resource
   # most skipped items named in the curator-facing message
   MAX_SKIPS_LISTED = 5
 
+  # most DCP items in one exhibit's list: each save fetches the whole list from DCP
+  # (100 ids a request), partly while the curator waits for the skipped-items message,
+  # and the list is stored in a 64 KB text column (about 5,000 ids)
+  MAX_ITEMS = 1000
+
   self.weight = -4000
 
   store :data, accessors: [:dcp_ids]
 
   validate :dcp_ids_present
+  validate :dcp_ids_within_limit
 
   # @return [DcpHarvester] the exhibit's harvester, new if it has none yet
   def self.instance(exhibit)
@@ -248,5 +254,13 @@ class DcpHarvester < Spotlight::Resource
 
   def dcp_ids_present
     errors.add(:dcp_ids, 'must include at least one DCP item id (like ss:20107986) or item URL') if item_ids.empty?
+  end
+
+  def dcp_ids_within_limit
+    count = item_ids.size
+    return if count <= MAX_ITEMS
+
+    errors.add(:dcp_ids, "can list at most #{MAX_ITEMS.to_fs(:delimited)} DCP items " \
+                         "(this list has #{count.to_fs(:delimited)})")
   end
 end

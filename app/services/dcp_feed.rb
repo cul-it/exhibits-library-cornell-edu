@@ -13,7 +13,9 @@ require 'net/http'
 class DcpFeed
   class Error < StandardError; end
 
-  BATCH_SIZE = 50
+  # ids per request: DCP's SearchBuilder::MAX_IDS. Must not be above it: DCP ignores the rest,
+  # and exhibits would report those items as not available from DCP.
+  BATCH_SIZE = 100
   # Blacklight only applies a query (even an empty one) when a search_field is given;
   # without it the catalog returns no documents.
   SEARCH_FIELD = 'all_fields'
@@ -41,7 +43,9 @@ class DcpFeed
   # DCP's search handler can treat several ids in `q` as AND, returning nothing.
   def search(ids)
     uri = URI("#{@base_url}/catalog.exhibits")
-    uri.query = URI.encode_www_form(search_field: SEARCH_FIELD, q: '', ids: ids.join(','), per_page: BATCH_SIZE)
+    # the only request shape DCP's feed accepts (see ExhibitsFeedRestriction in digital-library-cornell-edu);
+    # DCP returns all the requested items in one page
+    uri.query = URI.encode_www_form(search_field: SEARCH_FIELD, q: '', ids: ids.join(','))
 
     JSON.parse(get(uri)).dig('response', 'docs') || []
   rescue JSON::ParserError => e
